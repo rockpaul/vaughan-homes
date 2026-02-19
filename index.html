@@ -69,6 +69,40 @@
   }
   nav ul a:hover { color: var(--gold-muted); }
 
+  /* Hamburger: hidden on desktop */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    z-index: 101;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  nav.nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  nav.nav-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+  nav.nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
   /* ===== HERO ===== */
   .hero {
     height: 100vh;
@@ -1135,7 +1169,29 @@
     .hoods-grid, .parks-grid, .market-grid, .price-bars { grid-template-columns: 1fr; }
     .hero h1 { font-size: 3rem; }
     .hero-stats { grid-template-columns: repeat(2, 1fr); }
-    nav ul { display: none; }
+    .nav-toggle { display: flex; }
+    nav ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 20px;
+      background: rgba(15,15,15,0.98);
+      border-bottom: 1px solid rgba(184,134,11,0.3);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+    }
+    nav ul li {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    nav ul li:last-child { border-bottom: none; }
+    nav ul a {
+      display: block;
+      padding: 14px 0;
+    }
+    nav.nav-open ul { display: flex; }
     .hero-cta { flex-direction: column; width: fit-content; }
     .cta-buttons { flex-direction: column; align-items: center; }
   }
@@ -1157,6 +1213,11 @@
 <!-- ===== NAV ===== -->
 <nav>
   <div class="nav-logo">Vaughan<span>Homes</span></div>
+  <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
   <ul>
     <li><a href="#about">Overview</a></li>
     <li><a href="#neighbourhoods">Neighbourhoods</a></li>
@@ -1450,26 +1511,6 @@
             <div class="board-desc">Serves Catholic families across York Region. Offers faith-based education from JK–Grade 12, Italian extended day programs at select schools.</div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- School zone map -->
-    <div class="zone-map-placeholder fade-in">
-      <div class="zone-map-overlay">
-        <div class="zone-block maple">Maple Zone</div>
-        <div class="zone-block vellore">Vellore Village Zone</div>
-        <div class="zone-block kleinburg">Kleinburg Zone</div>
-      </div>
-      <div class="zone-map-inner">
-        <h3>School Zone Map — Vaughan, ON</h3>
-        <p>York Region School Board attendance zones span all three featured neighbourhoods</p>
-        <div class="zone-pins">
-          <div class="zone-pin"><div class="pin-dot" style="background:#B8860B;"></div> Maple Zone</div>
-          <div class="zone-pin"><div class="pin-dot" style="background:#2D7A52;"></div> Vellore Village Zone</div>
-          <div class="zone-pin"><div class="pin-dot" style="background:#5A2D82;"></div> Kleinburg Zone</div>
-          <div class="zone-pin"><div class="pin-dot" style="background:#c03030;"></div> School Location</div>
-        </div>
-        <p style="margin-top:12px; font-size:0.72rem; opacity:0.4;">Use york.ca/schoollocator to find your exact school zone by address</p>
       </div>
     </div>
 
@@ -1963,18 +2004,14 @@
     <p class="section-label">Ready to Make a Move?</p>
     <h2>Find Your <em>Perfect Detached Home</em> in Vaughan</h2>
     <p>Whether you're upsizing from a condo, moving from another city, or buying your first family home — Vaughan's Maple, Vellore Village, and Kleinburg neighbourhoods offer exceptional quality of life at attainable price points.</p>
-    <div class="cta-buttons">
-      <a href="https://www.realtor.ca/map#ZoomLevel=12&Center=43.844671,-79.578968&LatitudeMax=43.940764&LongitudeMax=-79.447571&LatitudeMin=43.749096&LongitudeMin=-79.710365&Sort=6-D&PropertyTypeGroupID=1&PropertySearchTypeId=1&TransactionTypeId=2&Currency=CAD" target="_blank" class="btn-primary">Browse MLS Listings in Vaughan</a>
-      <a href="https://www.yrdsb.ca/programs/program-info/registration/boundary-maps" target="_blank" class="btn-outline">View School Boundary Maps</a>
-    </div>
-    <p style="margin-top:40px; font-size:0.78rem; color:rgba(255,255,255,0.25);">Information compiled from TRREB market data, Fraser Institute school ratings, City of Vaughan, and York Region DSB. Data current as of 2025. Consult a licensed real estate professional for current listings and advice.</p>
+    <p style="margin-top:40px; font-size:0.78rem; color:rgba(255,255,255,0.25);">Information compiled from TRREB market data, Fraser Institute school ratings, City of Vaughan, and York Region DSB. Data current as of 2025. Consult a licensed real estate professional for current listings and advice. Rare Real Estate.</p>
   </div>
 </section>
 
 <!-- ===== FOOTER ===== -->
 <footer>
   <div class="footer-logo">Vaughan<span>Homes</span> · Detached Living Guide</div>
-  <div class="footer-copy">© 2025 · Vaughan, Ontario, Canada · Information for educational purposes only.</div>
+  <div class="footer-copy">© 2025 · Rare Real Estate · Information for educational purposes only.</div>
 </footer>
 
 <script>
@@ -1997,7 +2034,18 @@
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+      document.querySelector('nav').classList.remove('nav-open');
+      const btn = document.querySelector('.nav-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     });
+  });
+
+  // Mobile hamburger toggle
+  document.querySelector('.nav-toggle')?.addEventListener('click', function() {
+    const nav = document.querySelector('nav');
+    const open = nav.classList.toggle('nav-open');
+    this.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    this.setAttribute('aria-expanded', open);
   });
 </script>
 </body>
